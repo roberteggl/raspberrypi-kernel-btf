@@ -22,7 +22,7 @@ permissions: {}
 
 jobs:
   source:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     outputs:
@@ -87,7 +87,7 @@ jobs:
       fail-fast: false
       matrix:
         target: [rpi4, rpi5]
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     permissions:
       id-token: write
       contents: read
@@ -140,7 +140,7 @@ jobs:
   release:
     needs: [source, build]
     if: github.event_name != 'pull_request' && needs.source.outputs.release_exists != 'true'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
